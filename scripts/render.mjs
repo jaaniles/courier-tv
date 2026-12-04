@@ -1,5 +1,5 @@
 // One command per clip: npm run render -- <CompositionId>
-// Renders the master MP4, encodes the Godot .ogv (Theora, silent) and a 3x2 contact sheet.
+// Renders the master MP4, encodes the Godot .ogv (Theora, silent), a 3x2 contact sheet and a preview GIF.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -52,8 +52,22 @@ run(ffmpeg, [
   "-frames:v", "1", "-fps_mode", "passthrough", sheet,
 ]);
 
+// 5. Preview GIF at half size for pull requests, where GitHub plays a GIF inline but not a video.
+// Held motion is on twos, so 12 fps loses nothing; grainy clips fall back to 8 fps and 128 colours to stay small.
+const gif = path.join(dir, `${name}.preview.gif`);
+for (const [rate, colours] of [[12, 256], [8, 128]]) {
+  run(ffmpeg, [
+    "-y", "-loglevel", "error", "-i", master,
+    "-vf",
+    `fps=${rate},scale=320:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=${colours}:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle`,
+    "-loop", "0", gif,
+  ]);
+  if (fs.statSync(gif).size < 4 * 1024 * 1024) break;
+}
+
 const kb = (f) => `${(fs.statSync(f).size / 1024).toFixed(0)} KB`;
 console.log(`\n${id}: ${frames} frames at ${fps} fps`);
 console.log(`  ogv     ${ogv} (${kb(ogv)})`);
 console.log(`  sheet   ${sheet}  frames ${picks.join(", ")}`);
 console.log(`  master  ${master} (${kb(master)})`);
+console.log(`  gif     ${gif} (${kb(gif)})`);

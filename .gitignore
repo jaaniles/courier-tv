@@ -17,6 +17,7 @@ output/
 projects/**/*.ogv
 projects/**/*.mp4
 projects/**/*.png
+projects/**/*.gif
 
 # Private clips: approved for the game, not for this repository. src/private.tsx registers them;
 # list their folders in .git/info/exclude so their names stay out of this file.

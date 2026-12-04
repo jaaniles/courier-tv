@@ -100,7 +100,7 @@ Every clip gets `projects/<clip>/` once it has a render worth showing.
 Friends produce clips in their own fork of this repository. Whoever works in a fork (origin is a fork on GitHub) is a **producer**; the owner of the upstream repository is the showrunner. [PRODUCERS.md](PRODUCERS.md) is the producer's guide.
 
 - **Provenance:** every prompt is logged to `.provenance/` (Claude Code does it through the hook; other agents run `scripts/log-prompt.mjs`, see `author-tv-clip`). `npm run submit` writes it, verbatim, with models, tool versions, generated assets and file hashes, into `projects/<clip>/PROVENANCE.md`.
-- **Delivery:** `npm run submit -- <CompositionId>` sends a cut: one branch `clip/<clip>` and one pull request per clip, rendered files on a release in the producer's fork. Run it when the producer says to send.
+- **Delivery:** `npm run submit -- <CompositionId>` sends a cut: one branch `clip/<clip>` and one pull request per clip, rendered files on a release in the producer's fork. The PR shows the preview GIF and contact sheet inline, from a never-merged `preview/<clip>` branch in the fork. Run it when the producer says to send.
 - **Review:** the showrunner runs `npm run receive -- <PR number>`. It refuses PRs that change what Node or an agent runs (`package.json`, `scripts/`, `.claude/`, `.agents/`, this file) until the user has read them and passes `--trust`.
 - **Approval** of an outside clip: merge the PR, then on main set the README status, add the CHANGELOG line and the INDEX row, as above. Its delivered files are the ones `receive` downloaded and checked.
 
@@ -117,7 +117,7 @@ npm run receive -- 12
 npm run lint
 ```
 
-`render` writes `output/<clip>/<clip>.ogv` (Theora q6, no audio track), `<clip>.contact.png` (3×2) and `<clip>.master.mp4`. It uses the first FFmpeg with libtheora among `FFMPEG`, PATH, Homebrew's `ffmpeg-full` and winget's `Gyan.FFmpeg`.
+`render` writes `output/<clip>/<clip>.ogv` (Theora q6, no audio track), `<clip>.contact.png` (3×2), `<clip>.master.mp4` and `<clip>.preview.gif` (half size, under 4 MB, for pull requests). It uses the first FFmpeg with libtheora among `FFMPEG`, PATH, Homebrew's `ffmpeg-full` and winget's `Gyan.FFmpeg`.
 
 ## Code rules
 

@@ -81,13 +81,27 @@ const short = commit.slice(0, 7);
 
 // 5. Render from that commit.
 const out = path.join(root, "output", name);
-const files = [`${name}.ogv`, `${name}.contact.png`, `${name}.master.mp4`];
+const files = [`${name}.ogv`, `${name}.contact.png`, `${name}.master.mp4`, `${name}.preview.gif`];
 if (!dryRun || !files.every((f) => fs.existsSync(path.join(out, f)))) run("node", ["scripts/render.mjs", id]);
 
 // 6. Provenance.
 const tag = `${name}-${short}`;
 const download = (f) => `https://github.com/${fork}/releases/download/${tag}/${f}`;
 const rendered = files.map((f) => ({ file: f, bytes: fs.statSync(path.join(out, f)).size, sha256: sha256(path.join(out, f)) }));
+
+// Pictures for the pull request. GitHub serves release files as downloads, so an image there may not show in a
+// PR; the GIF and contact sheet also go in a commit on branch preview/<clip> in your fork, which is never merged.
+// Each cut's commit keeps the last as its parent, so earlier cuts' pictures stay up in the PR.
+const previewRef = `preview/${name}`;
+const pictures = [`${name}.preview.gif`, `${name}.contact.png`];
+let preview = null;
+if (!dryRun) {
+  const entries = pictures.map((f) => `100644 blob ${git("hash-object", "-w", "--no-filters", path.join(out, f))}\t${f}\n`).join("");
+  const tree = capture("git", ["mktree"], { input: entries, stdio: ["pipe", "pipe", "pipe"] });
+  const parent = tryCapture("git", ["fetch", "origin", previewRef]) === null ? [] : ["-p", "FETCH_HEAD"];
+  preview = { repository: fork, branch: previewRef, commit: git("commit-tree", tree, ...parent, "-m", `Preview of ${tag}`) };
+}
+const picture = (f) => `https://raw.githubusercontent.com/${fork}/${preview?.commit}/${f}`;
 
 // Prompts: every session that worked on this clip (on its branch, or whose transcript touches its folder).
 const logFile = path.join(root, ".provenance", "prompts.jsonl");
@@ -128,6 +142,7 @@ const record = {
   submitted: new Date().toISOString(),
   source: { repository: fork, branch, commit },
   release: { repository: fork, tag, url: `https://github.com/${fork}/releases/tag/${tag}` },
+  preview,
   files: rendered,
   generatedAssets: assets.map((f) => ({ file: `public/clips/${name}/${f}`, sha256: sha256(path.join(assetDir, f)) })),
   agents,
@@ -190,8 +205,9 @@ fs.writeFileSync(path.join(proj, "PROVENANCE.md"), provenance);
 git("add", rel(path.join(proj, "PROVENANCE.md")));
 git("commit", "-m", `${id}: provenance for ${tag}`);
 
-// 7. Push the branch to your fork.
+// 7. Push the branch and its pictures to your fork.
 run("git", ["push", "-u", "origin", branch]);
+run("git", ["push", "origin", `${preview.commit}:refs/heads/${previewRef}`]);
 
 // 8. Rendered files go on a release on your fork, not into the repository.
 const paths = files.map((f) => path.join(out, f));
@@ -207,7 +223,11 @@ const pr = open.find((p) => p.headRepositoryOwner?.login === forkOwner);
 const body = [
   `**${title}** · \`${id}\` · produced by ${forkOwner}`,
   "",
-  `![Contact sheet](${download(`${name}.contact.png`)})`,
+  `![Preview of ${title}](${picture(`${name}.preview.gif`)})`,
+  "",
+  `![Contact sheet](${picture(`${name}.contact.png`)})`,
+  "",
+  `Watch at full quality: [${name}.master.mp4](${download(`${name}.master.mp4`)})`,
   "",
   "| File | Size | sha256 |",
   "| --- | --- | --- |",

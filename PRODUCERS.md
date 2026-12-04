@@ -33,7 +33,8 @@ Start every new clip by telling the agent it's a new clip; it starts from the sh
 Everything needed to trust, rebuild and edit the clip:
 
 - **Source:** the clip's code in `src/clips/<clip>/`, its `BRIEF.md` (commission, inventions, beat sheet) and any research.
-- **Files:** the `.ogv` for Godot, a master MP4 and a contact sheet, on a release in your fork, with their checksums.
+- **Preview:** the pull request plays a GIF of the whole clip and shows the contact sheet, so the showrunner can judge it without downloading anything.
+- **Files:** the `.ogv` for Godot, a master MP4, the contact sheet and the GIF, on a release in your fork, with their checksums.
 - **Provenance:** `projects/<clip>/PROVENANCE.md`: every prompt you gave the agent, verbatim; the agent and models; tool versions; any AI-generated images and their prompts.
 
 This repository is public, so all of that is public too, prompts included. Write prompts you're happy to publish.
