@@ -1,0 +1,21 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# Junctions to .agents/skills, recreated by `npm install` (scripts/link-skills.mjs)
+.claude/skills/
+# Render output
+output/
+
+# Delivered files stay local; each project's README.md and CHANGELOG.md are tracked.
+projects/**/*.ogv
+projects/**/*.mp4
+projects/**/*.png
+
+# Private clips: approved for the game, not for this repository. src/private.tsx registers them;
+# list their folders in .git/info/exclude so their names stay out of this file.
+src/private.tsx
