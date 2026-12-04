@@ -4,24 +4,40 @@ import path from "node:path";
 
 export const root = path.resolve(import.meta.dirname, "..", "..");
 
-/** Finds ffmpeg: $FFMPEG, then PATH, then the winget install (new shells get it on PATH). */
-export const findFfmpeg = () => {
-  if (process.env.FFMPEG && fs.existsSync(process.env.FFMPEG)) return process.env.FFMPEG;
-  try {
-    execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
-    return "ffmpeg";
-  } catch {}
+const wingetBuilds = () => {
   const winget = path.join(process.env.LOCALAPPDATA ?? "", "Microsoft", "WinGet", "Packages");
-  if (fs.existsSync(winget)) {
-    for (const pkg of fs.readdirSync(winget).filter((d) => d.startsWith("Gyan.FFmpeg"))) {
-      const dir = path.join(winget, pkg);
-      for (const build of fs.readdirSync(dir)) {
-        const exe = path.join(dir, build, "bin", "ffmpeg.exe");
-        if (fs.existsSync(exe)) return exe;
-      }
-    }
+  if (!fs.existsSync(winget)) return [];
+  return fs
+    .readdirSync(winget)
+    .filter((d) => d.startsWith("Gyan.FFmpeg"))
+    .flatMap((pkg) => fs.readdirSync(path.join(winget, pkg)).map((build) => path.join(winget, pkg, build, "bin", "ffmpeg.exe")));
+};
+
+const hasTheora = (cmd) => {
+  try {
+    return execFileSync(cmd, ["-hide_banner", "-encoders"], { stdio: ["ignore", "pipe", "ignore"] }).toString().includes("libtheora");
+  } catch {
+    return false;
   }
-  throw new Error("ffmpeg not found. Install it (winget install Gyan.FFmpeg) or set FFMPEG to its path.");
+};
+
+/**
+ * Finds an ffmpeg that can encode Theora: $FFMPEG, then PATH, then known installs that may not be on PATH
+ * (Homebrew's keg-only ffmpeg-full, winget's Gyan.FFmpeg).
+ */
+export const findFfmpeg = () => {
+  const candidates = [
+    process.env.FFMPEG,
+    "ffmpeg",
+    "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg",
+    "/usr/local/opt/ffmpeg-full/bin/ffmpeg",
+    ...wingetBuilds(),
+  ].filter(Boolean);
+  const found = candidates.find(hasTheora);
+  if (found) return found;
+  throw new Error(
+    "No ffmpeg with libtheora found. Install one (macOS: brew install ffmpeg-full; Windows: winget install Gyan.FFmpeg) or set FFMPEG to its path.",
+  );
 };
 
 export const run = (cmd, args) => execFileSync(cmd, args, { stdio: "inherit", cwd: root, shell: process.platform === "win32" && cmd === "npx" });

@@ -13,7 +13,7 @@ Write the brief into `src/clips/<clip>/BRIEF.md` before any code:
 
 - Who pays for this broadcast, and what one thing should the viewer remember?
 - Where is it seen: which kind of room, how far from the screen?
-- Which world facts does it rest on? Read the lore repository at `C:\courier-lore` (world seed, `notes/`) and cite the note. Before naming a brand, read its `notes/names.md` and `notes/brands.md`. Invent only what the brief leaves open, and list each invention in the brief so the user can veto it.
+- Which world facts does it rest on? Read the lore repository (its path is in `COURIER_LORE`; see "Other repositories" in AGENTS.md) and cite the note as `lore:<path>`. Before naming a brand, read `lore:notes/names.md` and `lore:notes/brands.md`. Without the lore, every world fact is an invention. Invent only what the brief leaves open, and list each invention in the brief so the user can veto it.
 - What does the issuer already look like? If the brand exists in Courier (packaging, a sign, a machine), trace its colours and lettering to that artifact and record them.
 - How do real adverts for this kind of product work: claim order, how the product and its specs are shown, mandatory lines, what the packaging signals? Use **tv-research**: cheaper gatherers collect, you synthesize, findings go to `research/`. Skip what `research/` already covers.
 

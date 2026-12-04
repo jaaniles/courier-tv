@@ -27,7 +27,7 @@ World theme: Courier's lupine note (stock pink, wild blue, drift two-tone; bees 
 ## Modify it
 
 - **Source:** `src/clips/good-stock-bees/`. Composition id `GoodStockBees`.
-- **Read first:** `BRIEF.md` there (commission, inventions, beat sheet). Research: `research/soap_promos_2026_12_02.md`. Lore: `C:/courier-lore/notes/lupine.md`. Follow the `author-tv-clip` skill.
+- **Read first:** `BRIEF.md` there (commission, inventions, beat sheet). Research: `research/soap_promos_2026_12_02.md`. Lore: `lore:notes/lupine.md`. Follow the `author-tv-clip` skill.
 - **How it's built:** a 3D location in `@remotion/three` (WebGL through Chrome's ANGLE renderer, set in `remotion.config.ts`). `layout.ts` lays out the curving road, rolling ground and registered stretches and seeds every plant; `geometry.ts` builds florets, leaves, trees, ground strips and the shed; `bee.ts` the bumblebee; `Field.tsx` instances it all, sways it with a frame-driven breeze and flies the bee; `shots.ts` holds the cuts, camera moves and focus (`CUT`, `BEE_PATH`); `Film.tsx` draws the sky and renders each focus layer on its own canvas for the lens blur. Supers, freeze tint and title card are in `Graphics.tsx` (`ON` holds their frames). Colours in `palette.ts`.
 - **Keep:** pink stock, blue wild and the two-tone drift plant in their lore colours; solid plates under every super; the end frame with pink left, drift centre, blue right; no faces; the freeze stills picture and grain together for the loop.
 - **Rebuild:**

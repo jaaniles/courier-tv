@@ -10,15 +10,15 @@
 
 ## World facts used
 
-- Agents are ordinary infrastructure; people know what their agent does, not how it works ([platforms](C:/courier-lore/notes/platforms.md), "Cultural Understanding"; [culture-around-agents](C:/courier-lore/notes/culture-around-agents.md), "Baseline").
-- Wealth buys privacy, reliability and control over agents more than access ([platforms](C:/courier-lore/notes/platforms.md), "Everyday Use").
-- Agents run on physical compute; its energy cost is contested ([resources-and-energy](C:/courier-lore/notes/resources-and-energy.md), "Compute Infrastructure").
-- Energy use is regulated and seasonal ([resources-and-energy](C:/courier-lore/notes/resources-and-energy.md), "Energy").
+- Agents are ordinary infrastructure; people know what their agent does, not how it works (`lore:notes/platforms.md`, "Cultural Understanding"; `lore:notes/culture-around-agents.md`, "Baseline").
+- Wealth buys privacy, reliability and control over agents more than access (`lore:notes/platforms.md`, "Everyday Use").
+- Agents run on physical compute; its energy cost is contested (`lore:notes/resources-and-energy.md`, "Compute Infrastructure").
+- Energy use is regulated and seasonal (`lore:notes/resources-and-energy.md`, "Energy").
 - From the user's commission: people host their agents and data on hardware they own; most homes have a home server; public spaces and companies have local server farms.
 
 ## Inventions (veto any of these)
 
-- **Hedlunds**, founded 1926 in Ulvforsa by Sixten Hedlund, makes water heaters and now home servers ([brands](C:/courier-lore/notes/brands.md)). An old founder's name on the heater and the server: the buyer trusts whoever made their water heater. The box is white enamel to match it. The wordmark is condensed caps on a petrol enamel plate, like an appliance nameplate.
+- **Hedlunds**, founded 1926 in Ulvforsa by Sixten Hedlund, makes water heaters and now home servers (`lore:notes/brands.md`). An old founder's name on the heater and the server: the buyer trusts whoever made their water heater. The box is white enamel to match it. The wordmark is condensed caps on a petrol enamel plate, like an appliance nameplate.
 - **Where it lives:** the technical cupboard of a Nordic home, next to the water heater, on a pine-panelled wall.
 - **One lamp:** amber while it starts, green when it works. No screen, no buttons.
 - Considered and cut: "Quieter than a fridge." The user found it weak, and a third line broke the end card's hierarchy.

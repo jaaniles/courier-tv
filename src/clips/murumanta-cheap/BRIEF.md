@@ -10,8 +10,8 @@
 
 ## World facts used
 
-- Data centers are common and their waste heat is reused, including for agriculture ([resources-and-energy](C:/courier-lore/notes/resources-and-energy.md), "Compute Infrastructure").
-- Physical goods are increasingly local; northern seasonality shapes production ([resources-and-energy](C:/courier-lore/notes/resources-and-energy.md), "Local Production", "Seasonal Economy").
+- Data centers are common and their waste heat is reused, including for agriculture (`lore:notes/resources-and-energy.md`, "Compute Infrastructure").
+- Physical goods are increasingly local; northern seasonality shapes production (`lore:notes/resources-and-energy.md`, "Local Production", "Seasonal Economy").
 
 ## Inventions (veto any of these)
 

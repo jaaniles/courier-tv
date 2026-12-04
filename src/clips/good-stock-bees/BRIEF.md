@@ -11,7 +11,7 @@
 
 ## World theme: lupine
 
-Every story fact rests on [lupine](C:/courier-lore/notes/lupine.md):
+Every story fact rests on `lore:notes/lupine.md`:
 
 - Pink is the registered stock's legal colour; blue is wild; drift is mauve and two-tone, "blue and pink on the same plant" ("What the Stands Look Like").
 - Stock stands in straight sown lanes with hard edges; wild grows beyond the edge ("Stock (Pink)", "Wild").
@@ -19,7 +19,7 @@ Every story fact rests on [lupine](C:/courier-lore/notes/lupine.md):
 - Verge stretches are allotted to communities as shares; a reverted stretch loses its allotment ("Registered Stock", "Who Wants What").
 - Contesting a flag needs a physical sample taken by a person and carried to a registry node ("The Registry and Its Agents").
 - Bloom week: whole stretches change colour at once and are cut within days ("Seasons", "Registered Stock"). Bare lanes with stubble after a cut ("Stock (Pink)").
-- Wider frame: sustainability as a contest over interpretation and blame ([core-narrative-themes](C:/courier-lore/notes/core-narrative-themes.md)).
+- Wider frame: sustainability as a contest over interpretation and blame (`lore:notes/core-narrative-themes.md`).
 
 Why lupine: drift is the world's own paternity scandal. Whether a plant is crop or weed is "a question of law, ownership and blame", answered by the colour of its flowers. A daily drama of 2120 would take it the way Uusi päivä took solar firms and mining protests (research below).
 

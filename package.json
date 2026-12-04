@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "postinstall": "node scripts/link-skills.mjs",
     "lint": "eslint src && tsc --noEmit",
-    "deliver": "node scripts/deliver.mjs"
+    "deliver": "node scripts/deliver.mjs",
+    "doctor": "node scripts/doctor.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",

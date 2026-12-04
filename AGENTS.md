@@ -1,6 +1,6 @@
 # AGENTS.md
 
-In-game TV clips for **Courier** (Godot 4.6, `C:\code\courier`). Each clip is drawn and animated in code with Remotion, then exported as Ogg Theora `.ogv` for Godot's VideoStreamPlayer. The user is the showrunner: they own the brief and the taste. You own the code, the motion and the review.
+In-game TV clips for **Courier**, a Godot 4.6 game. Each clip is drawn and animated in code with Remotion, then exported as Ogg Theora `.ogv` for Godot's VideoStreamPlayer. The user is the showrunner: they own the brief and the taste. You own the code, the motion and the review.
 
 ## Skills: load them, every time
 
@@ -15,7 +15,19 @@ In-game TV clips for **Courier** (Godot 4.6, `C:\code\courier`). Each clip is dr
 
 Precedence: the user's words, then this file and [TASTE.md](TASTE.md), then `antialgorithm` and `anti-slop`, then `motion-design` and the Remotion skills. Ignore `motion-design`'s Creator MCP suggestion and its "always add an ambient layer" rule: nothing moves without a job.
 
-Skills live in `.agents/skills/`. `npm install` links them into `.claude/skills/` for Claude Code.
+Skills live in `.agents/skills/`. `npm install` links them into `.claude/skills/` for Claude Code. Skills run `python3`; where that command is missing (often on Windows), use `python` or `py`.
+
+## Other repositories
+
+Two private repositories feed this one. Neither has a fixed location, and a contributor may have neither.
+
+| Repository | Holds | Its path |
+| --- | --- | --- |
+| Lore (`courier-lore`) | World seed, `notes/`, `research/` | `COURIER_LORE` environment variable |
+| Game (`courier`) | `docs/art_style.md`, `docs/shutter_board_posters.md` | `COURIER_GAME` environment variable |
+
+- If a variable is unset, ask the user once where that checkout is. If they don't have it, carry on and list every world fact the clip uses as an invention.
+- Cite their files as `lore:<path>` or `game:<path>`, for example `lore:notes/brands.md`. Never write an absolute path into this repository: it must work on Windows and macOS from any folder.
 
 ## Defaults
 
@@ -31,26 +43,26 @@ Skills live in `.agents/skills/`. `npm install` links them into `.claude/skills/
 - **Seen small.** The one thing to remember must survive at half size (the `.half.png` stills).
 - **No screen effects baked in.** Scanlines, glass glare and curvature belong to the in-game TV shader. Bake only marks of how the broadcast was made (print, paper, camera).
 - **Loops.** The last half second is still and settled so the clip can repeat.
-- **Public copy is English.** Nordic names keep their spelling (from Courier's `docs/shutter_board_posters.md`).
+- **Public copy is English.** Nordic names keep their spelling (`game:docs/shutter_board_posters.md`).
 
 ## World and art
 
-- Lore lives in its own repository, checked out at `C:\courier-lore` (world seed, `notes/`, `research/`). Near-future Nordic, an unfinished ecological transition, agents and platforms everywhere, physical presence rare. Cite the note behind each world fact a clip uses; list inventions in the clip's BRIEF.md.
-- Before naming a brand, read the lore's `notes/names.md` (naming fashions by era) and `notes/brands.md` (existing brands).
+- Lore lives in its own repository (see Other repositories). Near-future Nordic, an unfinished ecological transition, agents and platforms everywhere, physical presence rare. Cite the note behind each world fact a clip uses; list inventions in the clip's BRIEF.md.
+- Before naming a brand, read `lore:notes/names.md` (naming fashions by era) and `lore:notes/brands.md` (existing brands).
 - This repository holds no world facts. When the user approves a clip, propose its inventions to the lore repository, following that repository's `AGENTS.md` and `lore-note` skill.
-- Courier's art style (`C:\code\courier\docs\art_style.md`) is stylized realism. A broadcast is an object in that world: an advertiser's own artwork, a channel's graphics. Match the issuer, not a generic "TV look".
+- Courier's art style (`game:docs/art_style.md`) is stylized realism. A broadcast is an object in that world: an advertiser's own artwork, a channel's graphics. Match the issuer, not a generic "TV look".
 - **Default to programmed graphics:** SVG, CSS, canvas, `@remotion/three`. Products, type, sets, diagrams and motion all come from code.
 
 ## Generated artwork (Codex CLI)
 
-Use image generation only for what code draws badly: faces and presenters, organic characters, painted or photographic plates. Write in the clip's BRIEF.md why code couldn't carry it. Codex image generation is not yet tested on this machine, so check the first output closely.
+Use image generation only for what code draws badly: faces and presenters, organic characters, painted or photographic plates. Write in the clip's BRIEF.md why code couldn't carry it. Check the first output closely. Run from the repository root:
 
-```powershell
-codex exec --skip-git-repo-check -s workspace-write -C C:\code\courier-tv '$imagegen <prompt>. Flat solid #00ff00 background.'
+```sh
+codex exec --skip-git-repo-check -s workspace-write -C . '$imagegen <prompt>. Flat solid #00ff00 background.'
 ```
 
-- Keep the `$imagegen` prompt in single quotes so PowerShell doesn't expand it. Add `-i <file>` to pass a style or composition reference.
-- The tool chooses its own file name and size. Take the newest PNG from `~/.codex/generated_images/<session>/`, not a path Codex says it copied to.
+- Keep the `$imagegen` prompt in single quotes so the shell (PowerShell, bash or zsh) doesn't expand it. Add `-i <file>` to pass a style or composition reference.
+- The tool chooses its own file name and size. Take the newest PNG from `.codex/generated_images/<session>/` in the user's home folder, not a path Codex says it copied to.
 - Transparent backgrounds are unreliable. Ask for flat chroma green, key it out with FFmpeg (`colorkey`) and confirm the PNG has alpha.
 - Resize to the size the clip shows it at, save it to `public/clips/<clip>/`, and place it with Remotion's `<Img>`. Draw everything around it in code, in the same inks, so the picture belongs to the sheet.
 - Record each generated image's prompt and the date in BRIEF.md under "Generated assets". Steam asks for AI-content disclosure, and this is the record.
@@ -85,6 +97,7 @@ Every clip gets `projects/<clip>/` once it has a render worth showing.
 ## Commands
 
 ```powershell
+npm run doctor
 npm run studio
 npm run still -- MurumantaCheap 30 100 190 --safe
 npm run render -- MurumantaCheap
@@ -92,7 +105,7 @@ npm run deliver -- MurumantaCheap
 npm run lint
 ```
 
-`render` writes `output/<clip>/<clip>.ogv` (Theora q6, no audio track), `<clip>.contact.png` (3×2) and `<clip>.master.mp4`. It finds FFmpeg on PATH, at `$FFMPEG`, or in the winget install.
+`render` writes `output/<clip>/<clip>.ogv` (Theora q6, no audio track), `<clip>.contact.png` (3×2) and `<clip>.master.mp4`. It uses the first FFmpeg with libtheora among `FFMPEG`, PATH, Homebrew's `ffmpeg-full` and winget's `Gyan.FFmpeg`.
 
 ## Code rules
 
