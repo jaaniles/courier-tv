@@ -10,6 +10,8 @@ out
 .claude/skills/
 # Render output
 output/
+# Prompt log for PROVENANCE.md (scripts/log-prompt.mjs)
+.provenance/
 
 # Delivered files stay local; each project's README.md and CHANGELOG.md are tracked.
 projects/**/*.ogv

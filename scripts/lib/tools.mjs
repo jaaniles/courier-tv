@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -40,9 +41,33 @@ export const findFfmpeg = () => {
   );
 };
 
-export const run = (cmd, args) => execFileSync(cmd, args, { stdio: "inherit", cwd: root, shell: process.platform === "win32" && cmd === "npx" });
+export const run = (cmd, args) => execFileSync(cmd, args, { stdio: "inherit", cwd: root, shell: process.platform === "win32" && (cmd === "npx" || cmd === "npm") });
 
 export const remotion = (args) => run("npx", ["remotion", ...args]);
+
+/** Runs a command in the repository root and returns its trimmed stdout. Throws on a non-zero exit. */
+export const capture = (cmd, args, opts = {}) =>
+  execFileSync(cmd, args, { cwd: root, stdio: ["ignore", "pipe", "pipe"], encoding: "utf8", ...opts }).trim();
+
+export const git = (...args) => capture("git", args);
+export const gh = (...args) => capture("gh", args);
+
+/** Like capture, but returns null instead of throwing. */
+export const tryCapture = (cmd, args) => {
+  try {
+    return capture(cmd, args);
+  } catch {
+    return null;
+  }
+};
+
+export const sha256 = (file) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+
+/** owner/name of a remote's GitHub repository, or null. */
+export const remoteRepo = (remote) => {
+  const url = tryCapture("git", ["remote", "get-url", remote]);
+  return /github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?$/.exec(url ?? "")?.[1] ?? null;
+};
 
 /** Clip output folder name from a composition id: MurumantaCheap -> murumanta-cheap. */
 export const slug = (id) => id.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();

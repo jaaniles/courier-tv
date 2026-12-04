@@ -7,6 +7,13 @@ description: Author or revise a Courier in-game TV clip (advert, news item, prog
 
 A clip is a short broadcast shown on small screens inside Courier's interiors. The player sees it at 640×360 or smaller, often from across a room, always without sound: clips are silent. Read [AGENTS.md](../../../AGENTS.md) first for the screen rules and folder layout.
 
+## 0. Producers: start clean, log every prompt
+
+If origin is a fork, you work for an outside producer (AGENTS.md "Outside producers"; their guide is [PRODUCERS.md](../../../PRODUCERS.md)).
+
+- A new clip starts from current upstream: `gh repo sync <fork>`, then `git switch main` and `git pull`. A revision starts on its `clip/<clip>` branch; read the showrunner's feedback with `gh pr view <number> --repo <upstream> --comments`.
+- Every prompt is provenance. Claude Code logs it by itself. Any other agent logs each of the producer's messages verbatim before acting on it: write it to a file and run `node scripts/log-prompt.mjs --agent <agent> --model <model> --clip <clip> --file <file>`. Log messages from before the clip had a name once it has one.
+
 ## 1. Find the commission
 
 Write the brief into `src/clips/<clip>/BRIEF.md` before any code:
@@ -52,5 +59,7 @@ Then run `npm run render -- <CompositionId>` and open the contact sheet and the 
 ## 6. Deliver
 
 `output/<clip>/` holds `<clip>.ogv` (Theora for Godot, no audio track), the contact sheet and the master MP4. Run `npm run deliver -- <CompositionId>` to copy them into `projects/<clip>/`, then write or update that folder's README (status `awaiting approval`) and CHANGELOG as AGENTS.md describes. Never add an INDEX.md row yourself: ask the user to approve it.
+
+For a producer, skip `deliver`. When the producer is happy with the cut and says to send it ("go", "send it"), run `npm run submit -- <CompositionId>`. It commits, re-renders from the commit, writes `PROVENANCE.md`, pushes and opens or updates the pull request. If it stops, fix what it names and run it again. Give the producer the PR link.
 
 Report the .ogv size, what you checked and what you did not check (for example: not seen on an in-game screen).

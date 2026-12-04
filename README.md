@@ -17,6 +17,8 @@ You don't write the code. You describe the advert; an AI coding agent (Claude Co
 3. Look at what it sends back (stills and a contact sheet) and react: "the logo is too small", "make it meaner", "wrong colours". Repeat until you like it.
 4. Tell the agent you approve it. It records that in `projects/<clip>/README.md`.
 
+Making a clip for someone else's game? [PRODUCERS.md](PRODUCERS.md) covers forking, sending a clip and revising it.
+
 The rules every clip follows (screen size, type sizes, no sound, looping) are in [AGENTS.md](AGENTS.md); your taste notes go in [TASTE.md](TASTE.md).
 
 ## Setup

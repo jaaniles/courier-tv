@@ -78,10 +78,11 @@ codex exec --skip-git-repo-check -s workspace-write -C . '$imagegen <prompt>. Fl
 | `src/private.tsx` | Git-ignored. Compositions for clips kept out of the repository (real organizations' artwork used with permission); list their folders in `.git/info/exclude`, not `.gitignore`, so their names never reach the repository. Root.tsx loads it when present. |
 | `public/fonts/` | Font files and their licences. Never load fonts from the network. |
 | `public/clips/<clip>/` | The clip's generated images (see Generated artwork). |
-| `scripts/` | `render.mjs`, `still.mjs`, `deliver.mjs`, `link-skills.mjs`. |
+| `scripts/` | `render.mjs`, `still.mjs`, `deliver.mjs`, `submit.mjs`, `receive.mjs`, `log-prompt.mjs`, `link-skills.mjs`. |
 | `research/` | Findings from `tv-research`, one file per topic. |
 | `output/` | Work-in-progress renders (git-ignored). |
-| `projects/<clip>/` | Delivered files (git-ignored, local only), `README.md` and `CHANGELOG.md`. See below. |
+| `projects/<clip>/` | Delivered files (git-ignored, local only), `README.md`, `CHANGELOG.md` and, for outside clips, `PROVENANCE.md`. See below. |
+| `.provenance/` | Git-ignored log of every prompt, written by the Claude Code hook in `.claude/settings.json`. |
 | `INDEX.md` | Approved deliverables, one row per file. |
 
 ## Projects and the index
@@ -94,6 +95,15 @@ Every clip gets `projects/<clip>/` once it has a render worth showing.
 - **CHANGELOG.md:** newest first, dated, one bullet per change, saying what changed and why.
 - **INDEX.md** holds only items the user has approved: one row per item (the deliverable file, not its contact sheet or master), with its file name, its path and a few words on what it is. Add or update a row only when the user says so, and remove it if the clip leaves `approved for use`.
 
+## Outside producers
+
+Friends produce clips in their own fork of this repository. Whoever works in a fork (origin is a fork on GitHub) is a **producer**; the owner of the upstream repository is the showrunner. [PRODUCERS.md](PRODUCERS.md) is the producer's guide.
+
+- **Provenance:** every prompt is logged to `.provenance/` (Claude Code does it through the hook; other agents run `scripts/log-prompt.mjs`, see `author-tv-clip`). `npm run submit` writes it, verbatim, with models, tool versions, generated assets and file hashes, into `projects/<clip>/PROVENANCE.md`.
+- **Delivery:** `npm run submit -- <CompositionId>` sends a cut: one branch `clip/<clip>` and one pull request per clip, rendered files on a release in the producer's fork. Run it when the producer says to send.
+- **Review:** the showrunner runs `npm run receive -- <PR number>`. It refuses PRs that change what Node or an agent runs (`package.json`, `scripts/`, `.claude/`, `.agents/`, this file) until the user has read them and passes `--trust`.
+- **Approval** of an outside clip: merge the PR, then on main set the README status, add the CHANGELOG line and the INDEX row, as above. Its delivered files are the ones `receive` downloaded and checked.
+
 ## Commands
 
 ```powershell
@@ -102,6 +112,8 @@ npm run studio
 npm run still -- MurumantaCheap 30 100 190 --safe
 npm run render -- MurumantaCheap
 npm run deliver -- MurumantaCheap
+npm run submit -- MurumantaCheap
+npm run receive -- 12
 npm run lint
 ```
 
